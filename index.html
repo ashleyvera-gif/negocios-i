@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starbucks Executive Dashboard & Presentation</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        starbucks: {
+                            dark: '#1e3932',
+                            light: '#d4e9e2',
+                            accent: '#006241',
+                            gold: '#cba258',
+                            warm: '#f2f0eb',
+                            card: '#ffffff',
+                            text: '#212121'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar to keep layout clean */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #006241;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e3932;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+        }
+    </style>
+</head>
+<body class="bg-starbucks-warm text-starbucks-text font-sans min-h-screen flex flex-col">
+
+    <!-- Header Navigation Bar -->
+    <header class="bg-starbucks-dark text-white shadow-lg sticky top-0 z-50 px-6 py-4 flex flex-col md:flex-row justify-between items-center border-b border-starbucks-gold">
+        <div class="flex items-center space-x-3 mb-4 md:mb-0">
+            <!-- Starbucks Mock SVG Logo -->
+            <div class="bg-white p-1.5 rounded-full flex items-center justify-center">
+                <svg class="w-10 h-10 text-starbucks-accent" viewBox="0 0 100 100" fill="currentColor">
+                    <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <path d="M50,15 C60,25 60,35 50,45 C40,35 40,25 50,15 Z M30,45 C40,40 50,45 40,65 C30,55 25,50 30,45 Z M70,45 C60,40 50,45 60,65 C70,55 75,50 70,45 Z" />
+                    <circle cx="50" cy="50" r="10"/>
+                    <polygon points="50,22 53,28 60,28 55,32 57,38 50,34 43,38 45,32 40,28 47,28" fill="#cba258"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">STARBUCKS COFFEE CO.</h1>
+                <p class="text-xs text-starbucks-light font-medium uppercase tracking-wider">Estrategia Unificada Minto & Storytelling con Datos</p>
+            </div>
+        </div>
+
+        <!-- Main Switcher: Slides vs. Interactive Dashboards -->
+        <div class="flex bg-emerald-950 p-1 rounded-xl border border-emerald-800">
+            <button id="btn-presentation" onclick="switchView('presentation')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-starbucks-gold text-starbucks-dark shadow flex items-center gap-2">
+                <i class="fa-solid fa-chalkboard-user"></i> 1. Presentación Teórica
+            </button>
+            <button id="btn-dashboards" onclick="switchView('dashboards')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-gray-300 hover:text-white flex items-center gap-2">
+                <i class="fa-solid fa-chart-pie"></i> 2. Dashboards Interactivos
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex flex-col">
+
+        <!-- ==================== VIEW 1: PRESENTATION SLIDES (MINTO & STORYTELLING THEORY) ==================== -->
+        <section id="view-presentation" class="container mx-auto px-4 py-8 max-w-5xl flex-grow flex flex-col justify-between">
+            
+            <!-- Slide Deck Frame -->
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden flex flex-col flex-grow min-h-[500px] justify-between">
+                
+                <!-- Slide Header -->
+                <div class="bg-gradient-to-r from-starbucks-dark to-emerald-900 px-8 py-6 text-white flex justify-between items-center">
+                    <span class="text-xs font-bold uppercase tracking-widest text-starbucks-gold border border-starbucks-gold/40 px-3 py-1 rounded-full bg-starbucks-dark/50">
+                        Caso Starbucks Corporation
+                    </span>
+                    <span id="slide-number" class="text-sm font-bold text-starbucks-light">Diapositiva 1 de 4</span>
+                </div>
+
+                <!-- Slide Contents (Dynamic) -->
+                <div class="p-8 md:p-12 flex-grow flex flex-col justify-center">
+                    
+                    <!-- Slide 1: Introduction & Corporate Context -->
+                    <div id="slide-1" class="slide-element space-y-6">
+                        <div class="flex items-center gap-4 text-starbucks-accent">
+                            <i class="fa-solid fa-mug-hot text-4xl"></i>
+                            <h2 class="text-3xl font-extrabold tracking-tight">Visualizando el Éxito de Starbucks</h2>
+                        </div>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            Bienvenidos al simulador de inteligencia de negocios para Starbucks. Este taller fusiona la rigurosidad analítica del <strong>Principio de la Pirámide de Minto</strong> con el impacto persuasivo de las técnicas de <strong>Storytelling con Datos</strong> de Cole Knaflic.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                            <div class="bg-starbucks-light/30 p-5 rounded-2xl border border-starbucks-light">
+                                <h3 class="font-bold text-starbucks-accent mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-filter"></i> Enfoque del Negocio
+                                </h3>
+                                <p class="text-sm text-gray-700">Analizamos el portafolio global, la experiencia digital de Starbucks Rewards, la optimización operativa del barista y los objetivos agresivos de sustentabilidad ESG.</p>
+                            </div>
+                            <div class="bg-amber-50 p-5 rounded-2xl border border-starbucks-gold/30">
+                                <h3 class="font-bold text-amber-800 mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Interactividad y Storytelling
+                                </h3>
+                                <p class="text-sm text-gray-700">Diseñado con contraste selectivo de color (Verde Starbucks para destacar lo vital, gris para lo neutral) y control total de filtros dinámicos en tiempo real.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: The Minto Pyramid Principle Applied -->
+                    <div id="slide-2" class="slide-element hidden space-y-6">
+                        <div class="flex items-center gap-4 text-starbucks-accent">
+                            <i class="fa-solid fa-network-wired text-4xl"></i>
+                            <h2 class="text-3xl font-extrabold tracking-tight">El Principio de la Pirámide de Minto</h2>
+                        </div>
+                        <p class="text-gray-600 text-base">
+                            La metodología de Barbara Minto estructura las ideas de manera lógica y jerárquica: desde la recomendación ejecutiva principal (en la cima) hasta la data dura detallada (en la base).
+                        </p>
+                        
+                        <!-- Minto Diagram -->
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                            <div class="flex flex-col items-center space-y-3">
+                                <!-- Strategic Level -->
+                                <div class="w-full md:w-3/4 bg-starbucks-dark text-white text-center py-3 px-4 rounded-xl shadow-md border-b-4 border-starbucks-gold">
+                                    <span class="text-xs uppercase font-extrabold text-starbucks-gold block">CIMA: Estratégico (Nivel Directivo)</span>
+                                    <span class="font-bold text-sm">Dashboard 1: Desempeño Global, Expansión e Indicadores de Accionistas</span>
+                                </div>
+                                <div class="text-gray-400 text-xs"><i class="fa-solid fa-chevron-down"></i> sustentado por <i class="fa-solid fa-chevron-down"></i></div>
+                                <!-- Tactical Level -->
+                                <div class="w-full flex flex-col md:flex-row gap-4 justify-center">
+                                    <div class="flex-1 bg-emerald-800 text-white text-center py-2.5 px-3 rounded-xl shadow-sm">
+                                        <span class="text-[10px] uppercase font-bold text-starbucks-light block">MEDIO: Táctico Comercial</span>
+                                        <span class="font-bold text-xs">Dashboard 2: Menú y Campañas</span>
+                                    </div>
+                                    <div class="flex-1 bg-emerald-800 text-white text-center py-2.5 px-3 rounded-xl shadow-sm">
+                                        <span class="text-[10px] uppercase font-bold text-starbucks-light block">MEDIO: Fidelidad Digital</span>
+                                        <span class="font-bold text-xs">Dashboard 4: App & Starbucks Rewards</span>
+                                    </div>
+                                </div>
+                                <div class="text-gray-400 text-xs"><i class="fa-solid fa-chevron-down"></i> sustentado por <i class="fa-solid fa-chevron-down"></i></div>
+                                <!-- Operational Level -->
+                                <div class="w-full flex flex-col md:flex-row gap-4 justify-center">
+                                    <div class="flex-1 bg-gray-700 text-white text-center py-2 px-3 rounded-xl shadow-sm">
+                                        <span class="text-[10px] uppercase font-bold text-gray-300 block">BASE: Operación de Tiendas</span>
+                                        <span class="font-bold text-xs">Dashboard 3: Eficiencia Barista y Mermas</span>
+                                    </div>
+                                    <div class="flex-1 bg-gray-700 text-white text-center py-2 px-3 rounded-xl shadow-sm">
+                                        <span class="text-[10px] uppercase font-bold text-gray-300 block">BASE: Sostenibilidad ESG</span>
+                                        <span class="font-bold text-xs">Dashboard 5: Sourcing Ético y Residuos</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Storytelling with Data Design Principles -->
+                    <div id="slide-3" class="slide-element hidden space-y-6">
+                        <div class="flex items-center gap-4 text-starbucks-accent">
+                            <i class="fa-solid fa-palette text-4xl"></i>
+                            <h2 class="text-3xl font-extrabold tracking-tight">Storytelling con Datos (Cole Knaflic)</h2>
+                        </div>
+                        <p class="text-gray-600 text-base">
+                            Para evitar la fatiga cognitiva del espectador en pantallas con múltiples gráficas (9-15 visualizaciones), aplicamos rigurosamente cuatro principios clave de diseño:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div class="border-l-4 border-starbucks-accent pl-4 py-1">
+                                <h4 class="font-bold text-starbucks-dark">1. Eliminar el Ruido Visual (Declutter)</h4>
+                                <p class="text-gray-500">Eliminamos bordes pesados, líneas de cuadrícula innecesarias y etiquetas repetitivas. Los gráficos son limpios y estilizados.</p>
+                            </div>
+                            <div class="border-l-4 border-starbucks-gold pl-4 py-1">
+                                <h4 class="font-bold text-starbucks-dark">2. Enfocar la Atención Selectiva</h4>
+                                <p class="text-gray-500">Uso estricto del Verde Starbucks como color focal dominante. Los colores neutros se usan para contextualizar series secundarias.</p>
+                            </div>
+                            <div class="border-l-4 border-starbucks-accent pl-4 py-1">
+                                <h4 class="font-bold text-starbucks-dark">3. Jerarquía Visual Clara</h4>
+                                <p class="text-gray-500">Cada dashboard inicia con 4 KPIs macro (la gran idea), seguido de gráficos detallados que apoyan la narrativa de negocios.</p>
+                            </div>
+                            <div class="border-l-4 border-starbucks-gold pl-4 py-1">
+                                <h4 class="font-bold text-starbucks-dark">4. Narrativa Coherente</h4>
+                                <p class="text-gray-500">Las visualizaciones están agrupadas lógicamente para responder preguntas de negocio secuenciales antes de pasar a la acción.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Getting Ready to Present Live -->
+                    <div id="slide-4" class="slide-element hidden space-y-6">
+                        <div class="flex items-center gap-4 text-starbucks-accent">
+                            <i class="fa-solid fa-rocket text-4xl"></i>
+                            <h2 class="text-3xl font-extrabold tracking-tight">Listo para la Demo en Vivo</h2>
+                        </div>
+                        <p class="text-gray-600 text-lg">
+                            Has completado la introducción teórica. A continuación, exploraremos el sistema interactivo de Starbucks. Puedes simular operaciones de tiendas globales y analizar el impacto de cambiar filtros en tiempo real.
+                        </p>
+                        <div class="bg-starbucks-dark text-white p-6 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-starbucks-gold text-lg">¿Listo para interactuar con los datos?</h4>
+                                <p class="text-sm text-starbucks-light">Descubre cómo responde cada indicador al mercado global.</p>
+                            </div>
+                            <button onclick="switchView('dashboards')" class="bg-starbucks-gold hover:bg-yellow-500 text-starbucks-dark font-extrabold px-6 py-3 rounded-xl transition duration-300">
+                                Ir a los Dashboards <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Slide Footer Navigation -->
+                <div class="bg-gray-50 border-t border-gray-100 px-8 py-4 flex justify-between items-center">
+                    <button id="btn-prev-slide" onclick="changeSlide(-1)" class="px-4 py-2 bg-gray-200 text-gray-700 hover:bg-gray-300 rounded-xl text-sm font-semibold transition flex items-center gap-1 opacity-50 cursor-not-allowed" disabled>
+                        <i class="fa-solid fa-arrow-left"></i> Anterior
+                    </button>
+                    <div class="flex space-x-2">
+                        <span id="dot-1" class="w-3 h-3 rounded-full bg-starbucks-accent"></span>
+                        <span id="dot-2" class="w-3 h-3 rounded-full bg-gray-300"></span>
+                        <span id="dot-3" class="w-3 h-3 rounded-full bg-gray-300"></span>
+                        <span id="dot-4" class="w-3 h-3 rounded-full bg-gray-300"></span>
+                    </div>
+                    <button id="btn-next-slide" onclick="changeSlide(1)" class="px-4 py-2 bg-starbucks-accent text-white hover:bg-starbucks-dark rounded-xl text-sm font-semibold transition flex items-center gap-1">
+                        Siguiente <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================== VIEW 2: DYNAMIC DASHBOARD SYSTEMS (5 MODELS) ==================== -->
+        <section id="view-dashboards" class="hidden flex-grow flex flex-col">
+            
+            <!-- Global Filter and Dashboard Selection Bar -->
+            <div class="bg-white border-b border-gray-200 px-6 py-4 shadow-sm flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
+                
+                <!-- Dashboard Model Selectors -->
+                <div class="w-full xl:w-auto overflow-x-auto py-1">
+                    <div class="flex space-x-2 min-w-[700px] md:min-w-0">
+                        <!-- Model 1 (Strategic) -->
+                        <button id="tab-model1" onclick="selectModel(1)" class="model-tab px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-starbucks-dark text-white shadow">
+                            <span class="bg-starbucks-gold text-starbucks-dark text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-black">1</span>
+                            Estratégico (Global)
+                        </button>
+                        <!-- Model 2 (Tactical Product) -->
+                        <button id="tab-model2" onclick="selectModel(2)" class="model-tab px-4 py-2 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-100 transition flex items-center gap-2">
+                            <span class="bg-gray-200 text-gray-700 text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-black">2</span>
+                            Táctico (Menú)
+                        </button>
+                        <!-- Model 3 (Operational Barista) -->
+                        <button id="tab-model3" onclick="selectModel(3)" class="model-tab px-4 py-2 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-100 transition flex items-center gap-2">
+                            <span class="bg-gray-200 text-gray-700 text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-black">3</span>
+                            Operativo (Tienda)
+                        </button>
+                        <!-- Model 4 (Tactical Loyalty) -->
+                        <button id="tab-model4" onclick="selectModel(4)" class="model-tab px-4 py-2 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-100 transition flex items-center gap-2">
+                            <span class="bg-gray-200 text-gray-700 text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-black">4</span>
+                            Fidelidad (Digital)
+                        </button>
+                        <!-- Model 5 (Operational ESG) -->
+                        <button id="tab-model5" onclick="selectModel(5)" class="model-tab px-4 py-2 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-100 transition flex items-center gap-2">
+                            <span class="bg-gray-200 text-gray-700 text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-black">5</span>
+                            Sostenibilidad (ESG)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Filters Panel (Real-time updates) -->
+                <div class="flex flex-wrap items-center gap-3 w-full xl:w-auto bg-gray-50 p-2 rounded-2xl border border-gray-200">
+                    <span class="text-xs font-bold text-gray-500 uppercase px-2"><i class="fa-solid fa-filter"></i> Filtros:</span>
+                    
+                    <!-- Region Filter -->
+                    <div class="flex flex-col">
+                        <select id="filter-region" onchange="triggerFilterUpdate()" class="bg-white border border-gray-300 rounded-lg text-xs font-semibold px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-starbucks-accent text-gray-700 cursor-pointer">
+                            <option value="global">🗺️ Todo el Mundo</option>
+                            <option value="americas">🇺🇸 Américas</option>
+                            <option value="emea">🇪🇺 EMEA</option>
+                            <option value="cap">🇨🇳 China y Pacífico</option>
+                        </select>
+                    </div>
+
+                    <!-- Quarter Filter -->
+                    <div class="flex flex-col">
+                        <select id="filter-quarter" onchange="triggerFilterUpdate()" class="bg-white border border-gray-300 rounded-lg text-xs font-semibold px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-starbucks-accent text-gray-700 cursor-pointer">
+                            <option value="ytd">📅 Año Completo</option>
+                            <option value="q1">⏱️ Primer Trimestre (Q1)</option>
+                            <option value="q2">⏱️ Segundo Trimestre (Q2)</option>
+                            <option value="q3">⏱️ Tercer Trimestre (Q3)</option>
+                            <option value="q4">⏱️ Cuarto Trimestre (Q4)</option>
+                        </select>
+                    </div>
+
+                    <!-- Store Format Filter -->
+                    <div class="flex flex-col">
+                        <select id="filter-format" onchange="triggerFilterUpdate()" class="bg-white border border-gray-300 rounded-lg text-xs font-semibold px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-starbucks-accent text-gray-700 cursor-pointer">
+                            <option value="all">☕ Todos los Canales</option>
+                            <option value="instore">🏪 En Tienda Principal</option>
+                            <option value="drivethru">🚗 Drive-Thru</option>
+                            <option value="delivery">📱 Mobile / Delivery</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Active Dashboard Canvas Container -->
+            <div class="flex-grow p-6">
+                
+                <!-- Dynamic Title & Pyramid Context of Active Dashboard -->
+                <div class="bg-white rounded-2xl border border-gray-200 p-6 mb-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span id="pyramid-level-badge" class="bg-starbucks-accent text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                                Estratégico (Cúspide de la Pirámide Minto)
+                            </span>
+                            <span class="text-xs text-gray-400 font-medium">• Contiene exactamente 10 métricas visuales</span>
+                        </div>
+                        <h2 id="dashboard-title" class="text-2xl font-extrabold tracking-tight text-starbucks-dark">Dashboard 1: Desempeño Corporativo Global</h2>
+                        <p id="dashboard-subtitle" class="text-xs text-gray-500 mt-1">Este modelo estratégico analiza la salud financiera, el valor de mercado y los hitos globales para la toma de decisiones del Board Directivo.</p>
+                    </div>
+                    <div class="bg-starbucks-light/40 p-3 rounded-xl border border-starbucks-light text-right hidden lg:block max-w-sm">
+                        <span class="text-[10px] font-extrabold text-starbucks-accent uppercase block tracking-wider">💡 Tip de Storytelling Aplicado</span>
+                        <p id="storytelling-tip" class="text-xs text-gray-600 mt-0.5 leading-relaxed">Destacamos los KPIs críticos arriba para que la lectura siga el patrón natural en 'F'. Los gráficos de barra horizontales permiten comparar rápidamente la cuota de mercado con competidores directos.</p>
+                    </div>
+                </div>
+
+                <!-- The Dashboard Grid (9 to 15 Visual Graphics) -->
+                <!-- Standard Grid: 4 Metric Cards (Visuals 1-4) & 6 Interactive Charts (Visuals 5-10) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <!-- Metric Visual 1 -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex justify-between items-start text-gray-400">
+                            <span id="metric-label-1" class="text-xs font-bold uppercase tracking-wider">Ingresos Totales (M$)</span>
+                            <i class="fa-solid fa-dollar-sign text-lg text-starbucks-accent"></i>
+                        </div>
+                        <div class="my-2">
+                            <span id="metric-value-1" class="text-3xl font-extrabold tracking-tight text-gray-900">$35,975</span>
+                            <span id="metric-trend-1" class="text-xs font-bold text-emerald-600 ml-1.5"><i class="fa-solid fa-circle-arrow-up"></i> +8.2%</span>
+                        </div>
+                        <!-- Mini visual sparkline using a CSS progress bar representation for cleanliness -->
+                        <div class="w-full bg-gray-100 rounded-full h-1.5 mt-2">
+                            <div id="metric-progress-1" class="bg-starbucks-accent h-1.5 rounded-full" style="width: 78%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Metric Visual 2 -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex justify-between items-start text-gray-400">
+                            <span id="metric-label-2" class="text-xs font-bold uppercase tracking-wider">Aperturas Netas</span>
+                            <i class="fa-solid fa-store text-lg text-starbucks-accent"></i>
+                        </div>
+                        <div class="my-2">
+                            <span id="metric-value-2" class="text-3xl font-extrabold tracking-tight text-gray-900">450</span>
+                            <span id="metric-trend-2" class="text-xs font-bold text-emerald-600 ml-1.5"><i class="fa-solid fa-circle-arrow-up"></i> +12% vs LY</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-1.5 mt-2">
+                            <div id="metric-progress-2" class="bg-starbucks-accent h-1.5 rounded-full" style="width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Metric Visual 3 -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex justify-between items-start text-gray-400">
+                            <span id="metric-label-3" class="text-xs font-bold uppercase tracking-wider">Margen Operativo %</span>
+                            <i class="fa-solid fa-percent text-lg text-starbucks-accent"></i>
+                        </div>
+                        <div class="my-2">
+                            <span id="metric-value-3" class="text-3xl font-extrabold tracking-tight text-gray-900">16.4%</span>
+                            <span id="metric-trend-3" class="text-xs font-bold text-red-500 ml-1.5"><i class="fa-solid fa-circle-arrow-down"></i> -0.4%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-1.5 mt-2">
+                            <div id="metric-progress-3" class="bg-starbucks-gold h-1.5 rounded-full" style="width: 55%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Metric Visual 4 -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex justify-between items-start text-gray-400">
+                            <span id="metric-label-4" class="text-xs font-bold uppercase tracking-wider">Acción (SBUX)</span>
+                            <i class="fa-solid fa-chart-line text-lg text-starbucks-accent"></i>
+                        </div>
+                        <div class="my-2">
+                            <span id="metric-value-4" class="text-3xl font-extrabold tracking-tight text-gray-900">$102.50</span>
+                            <span id="metric-trend-4" class="text-xs font-bold text-emerald-600 ml-1.5"><i class="fa-solid fa-circle-arrow-up"></i> +4.5%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-1.5 mt-2">
+                            <div id="metric-progress-4" class="bg-starbucks-accent h-1.5 rounded-full" style="width: 82%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle/Bottom Rows for Rich Chart Visualizations (Visuals 5-10) -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Visual 5: Dynamic Core Chart (Wide) -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm lg:col-span-2">
+                        <h3 id="chart-title-5" class="text-sm font-bold text-gray-700 uppercase tracking-wider mb-4 flex items-center justify-between">
+                            <span>Tendencia de Crecimiento</span>
+                            <span class="text-xs text-gray-400 normal-case font-normal">Actualización automática</span>
+                        </h3>
+                        <div class="chart-container">
+                            <canvas id="chart-canvas-5"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Visual 6: Breakdowns (Pie/Donut) -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                        <h3 id="chart-title-6" class="text-sm font-bold text-gray-700 uppercase tracking-wider mb-4">Distribución Regional</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-canvas-6"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Visual 7: Bar Rankings -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                        <h3 id="chart-title-7" class="text-sm font-bold text-gray-700 uppercase tracking-wider mb-4">Competidores / Categorías</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-canvas-7"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Visual 8: Multi-Variable Matrix (Radar/Polar) -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                        <h3 id="chart-title-8" class="text-sm font-bold text-gray-700 uppercase tracking-wider mb-4">Canales de Atendimiento</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-canvas-8"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Visual 9: Distribution Scatter/Bubble -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                        <h3 id="chart-title-9" class="text-sm font-bold text-gray-700 uppercase tracking-wider mb-4">Dispersión de Desempeño</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-canvas-9"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Visual 10: Goals and KPI Metrics Gauges -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm lg:col-span-3 flex flex-col md:flex-row gap-6 justify-between items-center">
+                        <div class="w-full md:w-1/3">
+                            <h3 id="chart-title-10" class="text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Meta de Expansión Corporativa</h3>
+                            <p class="text-xs text-gray-500 mb-4">Proporción de tiendas franquiciadas vs operadas por la corporación a nivel global.</p>
+                        </div>
+                        <div class="w-full md:w-2/3 chart-container" style="height: 120px;">
+                            <canvas id="chart-canvas-10"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer of Page -->
+    <footer class="bg-starbucks-dark text-white border-t border-starbucks-gold py-6 text-center text-xs">
+        <p>© 2026 Starbucks Coffee Company. Desarrollo bajo el modelo de pirámide estructurada Minto y Principios de Diseño Knaflic.</p>
+    </footer>
+
+    <!-- ==================== CORE INTERACTIVE JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Dynamic state controls
+        let activeView = 'presentation';
+        let currentSlide = 1;
+        const totalSlides = 4;
+        let activeModel = 1;
+
+        // Interactive Filter Values
+        let currentRegion = 'global';
+        let currentQuarter = 'ytd';
+        let currentFormat = 'all';
+
+        // Storing all dynamic chart instances globally so they can be destroyed and regenerated
+        let activeCharts = {};
+
+        // Slide management
+        function switchView(viewName) {
+            activeView = viewName;
+            
+            const presentationSection = document.getElementById('view-presentation');
+            const dashboardsSection = document.getElementById('view-dashboards');
+            const btnPresentation = document.getElementById('btn-presentation');
+            const btnDashboards = document.getElementById('btn-dashboards');
+
+            if (viewName === 'presentation') {
+                presentationSection.classList.remove('hidden');
+                dashboardsSection.classList.add('hidden');
+                btnPresentation.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-starbucks-gold text-starbucks-dark shadow flex items-center gap-2";
+                btnDashboards.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-gray-300 hover:text-white flex items-center gap-2";
+            } else {
+                presentationSection.classList.add('hidden');
+                dashboardsSection.classList.remove('hidden');
+                btnPresentation.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-gray-300 hover:text-white flex items-center gap-2";
+                btnDashboards.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-starbucks-gold text-starbucks-dark shadow flex items-center gap-2";
+                
+                // Ensure charts are rendered when view is active
+                setTimeout(() => {
+                    renderActiveDashboard();
+                }, 100);
+            }
+        }
+
+        function changeSlide(direction) {
+            const nextSlide = currentSlide + direction;
+            if (nextSlide >= 1 && nextSlide <= totalSlides) {
+                // Hide current slide
+                document.getElementById(`slide-${currentSlide}`).classList.add('hidden');
+                document.getElementById(`dot-${currentSlide}`).className = "w-3 h-3 rounded-full bg-gray-300";
+
+                // Show new slide
+                currentSlide = nextSlide;
+                document.getElementById(`slide-${currentSlide}`).classList.remove('hidden');
+                document.getElementById(`dot-${currentSlide}`).className = "w-3 h-3 rounded-full bg-starbucks-accent";
+
+                // Update text
+                document.getElementById('slide-number').textContent = `Diapositiva ${currentSlide} de ${totalSlides}`;
+
+                // Update controls
+                document.getElementById('btn-prev-slide').disabled = (currentSlide === 1);
+                document.getElementById('btn-prev-slide').className = `px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1 ${currentSlide === 1 ? 'bg-gray-200 text-gray-400 opacity-50 cursor-not-allowed' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`;
+                
+                document.getElementById('btn-next-slide').disabled = (currentSlide === totalSlides);
+                document.getElementById('btn-next-slide').className = `px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1 ${currentSlide === totalSlides ? 'bg-gray-200 text-gray-400 opacity-50 cursor-not-allowed' : 'bg-starbucks-accent text-white hover:bg-starbucks-dark'}`;
+            }
+        }
+
+        // Dashboard Selector
+        function selectModel(modelNum) {
+            activeModel = modelNum;
+            
+            // Adjust active tab classes
+            document.querySelectorAll('.model-tab').forEach((tab, index) => {
+                const stepSpan = tab.querySelector('span');
+                if (index === (modelNum - 1)) {
+                    tab.className = "model-tab px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-starbucks-dark text-white shadow";
+                    stepSpan.className = "bg-starbucks-gold text-starbucks-dark text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-black";
+                } else {
+                    tab.className = "model-tab px-4 py-2 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-100 transition flex items-center gap-2";
+                    stepSpan.className = "bg-gray-200 text-gray-700 text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-black";
+                }
+            });
+
+            renderActiveDashboard();
+        }
+
+        function triggerFilterUpdate() {
+            currentRegion = document.getElementById('filter-region').value;
+            currentQuarter = document.getElementById('filter-quarter').value;
+            currentFormat = document.getElementById('filter-format').value;
+
+            // Rerender dashboard metrics and charts with updated calculated factors
+            renderActiveDashboard();
+        }
+
+        // Helper to obtain calculated randomized but realistic data shifts based on filters chosen
+        function getMultiplier() {
+            let multiplier = 1.0;
+            // Region factors
+            if (currentRegion === 'americas') multiplier *= 1.25;
+            else if (currentRegion === 'emea') multiplier *= 0.85;
+            else if (currentRegion === 'cap') multiplier *= 0.95;
+
+            // Quarter factors
+            if (currentQuarter === 'q1') multiplier *= 0.22;
+            else if (currentQuarter === 'q2') multiplier *= 0.24;
+            else if (currentQuarter === 'q3') multiplier *= 0.26;
+            else if (currentQuarter === 'q4') multiplier *= 0.28; // Christmas season spike
+
+            // Format factors
+            if (currentFormat === 'instore') multiplier *= 0.50;
+            else if (currentFormat === 'drivethru') multiplier *= 0.35;
+            else if (currentFormat === 'delivery') multiplier *= 0.15;
+
+            return multiplier;
+        }
+
+        function destroyActiveCharts() {
+            Object.keys(activeCharts).forEach(key => {
+                if (activeCharts[key]) {
+                    activeCharts[key].destroy();
+                }
+            });
+            activeCharts = {};
+        }
+
+        // Main Rendering Switchboard for 5 Dashboard Pages
+        function renderActiveDashboard() {
+            destroyActiveCharts();
+            const mult = getMultiplier();
+
+            // Set dynamic header text based on Pyramid context
+            const levelBadge = document.getElementById('pyramid-level-badge');
+            const title = document.getElementById('dashboard-title');
+            const subtitle = document.getElementById('dashboard-subtitle');
+            const tip = document.getElementById('storytelling-tip');
+
+            if (activeModel === 1) {
+                // Strategic Model
+                levelBadge.textContent = "Nivel Estratégico (Cúspide de la Pirámide)";
+                levelBadge.className = "bg-starbucks-dark text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full";
+                title.textContent = "Dashboard 1: Desempeño Corporativo Global";
+                subtitle.textContent = "Este modelo estratégico analiza la salud financiera, el valor de mercado y los hitos globales de expansión para el Board Directivo de Starbucks.";
+                tip.textContent = "Storytelling: Eliminamos todos los bordes pesados para reducir carga cognitiva. Se enfatiza el crecimiento de ingresos netos trimestrales con una única línea focalizada.";
+                
+                // Set KPIs (Visuals 1 to 4)
+                setKPI(1, "Ingresos Netos (M$)", `$${Math.round(35975 * mult)}`, "+8.2%", true);
+                setKPI(2, "Aperturas de Tiendas", Math.round(450 * mult), "+12% vs LY", true);
+                setKPI(3, "Margen Operativo", `${(16.4 * (mult > 0.5 ? 1 : 0.95)).toFixed(1)}%`, "-0.4%", false);
+                setKPI(4, "Acción SBUX (USD)", `$${(102.5 * (mult > 0.5 ? 1.05 : 0.95)).toFixed(2)}`, "+4.5%", true);
+
+                // Instantiating Chart Visuals 5 to 10
+                buildStrategicCharts(mult);
+
+            } else if (activeModel === 2) {
+                // Tactical Product Model
+                levelBadge.textContent = "Nivel Táctico Comercial (Parte Media)";
+                levelBadge.className = "bg-emerald-800 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full";
+                title.textContent = "Dashboard 2: Desempeño Comercial y Menú de Temporada";
+                subtitle.textContent = "Modelo táctico enfocado en el mix de categorías de productos, campañas estacionales de marketing y ticket de compra promedio.";
+                tip.textContent = "Storytelling: Un diagrama radial compara el desempeño de las campañas de otoño (Pumpkin Spice) y primavera para demostrar la estacionalidad de manera limpia.";
+
+                setKPI(1, "Ticket Promedio", `$${(7.85 * (mult > 0.5 ? 1.02 : 0.98)).toFixed(2)}`, "+3.1%", true);
+                setKPI(2, "Transacciones (M)", Math.round(4800 * mult), "+5.8%", true);
+                setKPI(3, "Adjunto de Alimento %", `${(34.2 * (mult > 0.5 ? 1 : 0.98)).toFixed(1)}%`, "+2.1%", true);
+                setKPI(4, "Miembros Activos (M)", `${(32.8 * mult).toFixed(1)}M`, "+15.2%", true);
+
+                buildTacticalCharts(mult);
+
+            } else if (activeModel === 3) {
+                // Operational Store Model
+                levelBadge.textContent = "Nivel Operativo de Tiendas (Base de la Pirámide)";
+                levelBadge.className = "bg-gray-700 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full";
+                title.textContent = "Dashboard 3: Eficiencia Operativa y Control de Tiendas";
+                subtitle.textContent = "Modelo operativo enfocado en los tiempos de servicio del barista, mermas de inventario, horas laboradas y rotación interna.";
+                tip.textContent = "Storytelling: Gráficos de barras contrastan el Drive-Thru vs Pedidos en Tienda. Las mermas críticas se marcan en gris neutro, excepto la de panadería que requiere atención inmediata.";
+
+                setKPI(1, "Prep. Promedio (Sg)", Math.round(42 * (mult > 0.5 ? 0.9 : 1.1)), "-4.5 s", true);
+                setKPI(2, "Merma de Inventario %", `${(2.8 * (mult > 0.5 ? 0.95 : 1.05)).toFixed(1)}%`, "-0.3%", true);
+                setKPI(3, "Rotación de Personal %", `${(54 * (mult > 0.5 ? 0.98 : 1.02)).toFixed(1)}%`, "-2.5%", true);
+                setKPI(4, "Puntuación de Servicio", `${(88.2 * (mult > 0.5 ? 1 : 0.97)).toFixed(1)}/100`, "+1.8%", true);
+
+                buildOperationalCharts(mult);
+
+            } else if (activeModel === 4) {
+                // Tactical Loyalty Model
+                levelBadge.textContent = "Nivel Táctico Digital (Parte Media)";
+                levelBadge.className = "bg-emerald-800 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full";
+                title.textContent = "Dashboard 4: Fidelización Digital y Adopción de Starbucks Rewards";
+                subtitle.textContent = "Este modelo táctico rastrea la salud de los canales móviles, la adquisición de nuevos miembros y las transacciones sin fricción.";
+                tip.textContent = "Storytelling: Enfatizamos en verde vibrante la tasa de recompra digital que hoy representa más del 50% de las transacciones totales de la corporación.";
+
+                setKPI(1, "Adopción de App %", `${(52.4 * (mult > 0.5 ? 1.01 : 0.99)).toFixed(1)}%`, "+5.1%", true);
+                setKPI(2, "Estrellas Emitidas (M)", Math.round(1520 * mult), "+14%", true);
+                setKPI(3, "NPS Digital", Math.round(76 * (mult > 0.5 ? 1.02 : 0.98)), "+2.0%", true);
+                setKPI(4, "Adquisición Mensual", Math.round(120 * mult), "+8.2%", true);
+
+                buildLoyaltyCharts(mult);
+
+            } else if (activeModel === 5) {
+                // Operational ESG Model
+                levelBadge.textContent = "Nivel Operativo Social (Base Sostenible)";
+                levelBadge.className = "bg-gray-700 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full";
+                title.textContent = "Dashboard 5: Sostenibilidad Corporativa y Prácticas ESG";
+                subtitle.textContent = "Modelo operativo enfocado en el abastecimiento ético (C.A.F.E. Practices), reducción de huella hídrica y certificación de Tiendas Verdes.";
+                tip.textContent = "Storytelling: Al presentar los países de abastecimiento ético, un gráfico polar ayuda a ver el impacto volumétrico sin saturar al espectador de etiquetas densas.";
+
+                setKPI(1, "Abastecimiento Ético %", `${(98.9 * (mult > 0.5 ? 1 : 0.99)).toFixed(1)}%`, "+0.4%", true);
+                setKPI(2, "Ahorro de Agua (Hl)", Math.round(24500 * mult), "+12.4%", true);
+                setKPI(3, "Tiendas Verdes Cert.", Math.round(350 * mult), "+45 Tiendas", true);
+                setKPI(4, "Uso de Tazas Reus.", `${(18.5 * (mult > 0.5 ? 1.05 : 0.95)).toFixed(1)}%`, "+3.2%", true);
+
+                buildESGCharts(mult);
+            }
+        }
+
+        /* Helper to set metric texts and styles */
+        function setKPI(num, label, value, trendText, isPositive) {
+            document.getElementById(`metric-label-${num}`).textContent = label;
+            document.getElementById(`metric-value-${num}`).textContent = value;
+            
+            const trendEl = document.getElementById(`metric-trend-${num}`);
+            trendEl.textContent = trendText;
+            if (isPositive) {
+                trendEl.className = "text-xs font-bold text-emerald-600 ml-1.5";
+                trendEl.innerHTML = `<i class="fa-solid fa-circle-arrow-up"></i> ${trendText}`;
+            } else {
+                trendEl.className = "text-xs font-bold text-red-500 ml-1.5";
+                trendEl.innerHTML = `<i class="fa-solid fa-circle-arrow-down"></i> ${trendText}`;
+            }
+            
+            // Random progress bar representation inside metric
+            const bar = document.getElementById(`metric-progress-${num}`);
+            bar.style.width = `${Math.min(100, Math.max(10, Math.round(Math.random() * 40) + 55))}%`;
+        }
+
+        function buildStrategicCharts(mult) {
+            document.getElementById('chart-title-5').innerHTML = '<span>Tendencia de Crecimiento de Ingresos Trimestrales (M$)</span>';
+            document.getElementById('chart-title-6').textContent = 'Distribución de Ingresos por Región';
+            document.getElementById('chart-title-7').textContent = 'Cuota de Mercado vs Competencia Global (%)';
+            document.getElementById('chart-title-8').textContent = 'Mix de Canales de Venta';
+            document.getElementById('chart-title-9').textContent = 'Dispersión: Rentabilidad vs Expansión por Región';
+            document.getElementById('chart-title-10').textContent = 'Meta Estratégica: Operadas por la Empresa (Verde) vs Franquiciadas (Dorado)';
+
+            // Visual 5: Line Chart
+            activeCharts['c5'] = new Chart(document.getElementById('chart-canvas-5'), {
+                type: 'line',
+                data: {
+                    labels: ['2022', '2023', '2024', '2025', '2026 (Est.)'],
+                    datasets: [{
+                        label: 'Ingresos Netos',
+                        data: [29200 * mult, 32200 * mult, 35900 * mult, 38100 * mult, 41200 * mult],
+                        borderColor: '#006241',
+                        backgroundColor: 'rgba(0, 98, 65, 0.05)',
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 3
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            // Visual 6: Donut Chart
+            activeCharts['c6'] = new Chart(document.getElementById('chart-canvas-6'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Américas', 'EMEA', 'China/Asia Pacífico'],
+                    datasets: [{
+                        data: [72 * mult, 12 * mult, 16 * mult],
+                        backgroundColor: ['#006241', '#cba258', '#d4e9e2']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Visual 7: Horizontal Bar Chart
+            activeCharts['c7'] = new Chart(document.getElementById('chart-canvas-7'), {
+                type: 'bar',
+                indexAxis: 'y',
+                data: {
+                    labels: ['Starbucks', 'Dunkin', 'McCafé', 'Costa Coffee', 'Locales Especializados'],
+                    datasets: [{
+                        label: 'Cuota de Mercado',
+                        data: [42 * mult, 18 * mult, 12 * mult, 8 * mult, 20 * mult],
+                        backgroundColor: ['#006241', '#9ca3af', '#cbd5e1', '#e2e8f0', '#f1f5f9']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            // Visual 8: Radar Chart
+            activeCharts['c8'] = new Chart(document.getElementById('chart-canvas-8'), {
+                type: 'radar',
+                data: {
+                    labels: ['En Tienda', 'Drive-Thru', 'Mobile Order', 'Delivery', 'Licencias'],
+                    datasets: [{
+                        label: 'Eficiencia de Canal',
+                        data: [85, 90, 95, 75, 80],
+                        borderColor: '#006241',
+                        backgroundColor: 'rgba(0, 98, 65, 0.1)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Visual 9: Scatter Chart
+            activeCharts['c9'] = new Chart(document.getElementById('chart-canvas-9'), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Regiones Comerciales',
+                        data: [
+                            { x: 12, y: 72 }, // Américas
+                            { x: 5, y: 15 },  // EMEA
+                            { x: 18, y: 22 }, // China
+                            { x: 3, y: 8 }    // LATAM
+                        ],
+                        backgroundColor: '#006241',
+                        pointRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Nuevas Tiendas (%)' } },
+                        y: { title: { display: true, text: 'Margen de Utilidad (%)' } }
+                    }
+                }
+            });
+
+            // Visual 10: Horizontal Stacked Progress Bar
+            activeCharts['c10'] = new Chart(document.getElementById('chart-canvas-10'), {
+                type: 'bar',
+                indexAxis: 'y',
+                data: {
+                    labels: ['Distribución Real de Tiendas'],
+                    datasets: [
+                        { label: 'Propias', data: [51], backgroundColor: '#006241' },
+                        { label: 'Franquicias/Licenciadas', data: [49], backgroundColor: '#cba258' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { x: { stacked: true }, y: { stacked: true } },
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        }
+
+        function buildTacticalCharts(mult) {
+            document.getElementById('chart-title-5').innerHTML = '<span>Rendimiento por Categoría de Bebidas / Alimentos</span>';
+            document.getElementById('chart-title-6').textContent = 'Preferencia de Tamaño de Vaso por Clientes';
+            document.getElementById('chart-title-7').textContent = 'Ventas por Hora del Día (Demanda de Tienda)';
+            document.getElementById('chart-title-8').textContent = 'ROI de Campañas Estacionales';
+            document.getElementById('chart-title-9').textContent = 'Elasticidad de Precios: Volumen de Pedidos vs Precio Promedio';
+            document.getElementById('chart-title-10').textContent = 'Análisis de Retención Mensual de Clientes tras Campañas de Cupones';
+
+            activeCharts['c5'] = new Chart(document.getElementById('chart-canvas-5'), {
+                type: 'bar',
+                data: {
+                    labels: ['Café Caliente', 'Espresso / Latte', 'Frappuccino', 'Refrescos / Tés', 'Panadería / Comida'],
+                    datasets: [{
+                        label: 'Ventas de Temporada (K$)',
+                        data: [420 * mult, 680 * mult, 540 * mult, 310 * mult, 410 * mult],
+                        backgroundColor: '#006241'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            activeCharts['c6'] = new Chart(document.getElementById('chart-canvas-6'), {
+                type: 'pie',
+                data: {
+                    labels: ['Alto (Tall)', 'Grande', 'Venti', 'Trenta'],
+                    datasets: [{
+                        data: [20 * mult, 45 * mult, 30 * mult, 5 * mult],
+                        backgroundColor: ['#d4e9e2', '#006241', '#cba258', '#1e3932']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            activeCharts['c7'] = new Chart(document.getElementById('chart-canvas-7'), {
+                type: 'line',
+                data: {
+                    labels: ['6am', '9am', '12pm', '3pm', '6pm', '9pm'],
+                    datasets: [{
+                        label: 'Tráfico Promedio de Clientes',
+                        data: [120 * mult, 450 * mult, 280 * mult, 390 * mult, 310 * mult, 90 * mult],
+                        borderColor: '#cba258',
+                        fill: false,
+                        tension: 0.4
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            activeCharts['c8'] = new Chart(document.getElementById('chart-canvas-8'), {
+                type: 'radar',
+                data: {
+                    labels: ['Pumpkin Spice Fall', 'Red Cup Holiday', 'Spring Refreshers', 'Summer Promo', 'Nitro Cold Brew Boost'],
+                    datasets: [{
+                        label: 'Conversión de Campaña',
+                        data: [95, 88, 72, 64, 80],
+                        borderColor: '#006241',
+                        backgroundColor: 'rgba(0, 98, 65, 0.1)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            activeCharts['c9'] = new Chart(document.getElementById('chart-canvas-9'), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Productos del Menú',
+                        data: [
+                            { x: 2.50, y: 1500 }, // Filtro
+                            { x: 5.80, y: 900 },  // Caramel Macchiato
+                            { x: 6.50, y: 700 },  // Frappuccino
+                            { x: 3.50, y: 1100 }  // Croissant
+                        ],
+                        backgroundColor: '#006241',
+                        pointRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Precio (USD)' } },
+                        y: { title: { display: true, text: 'Volumen Mensual' } }
+                    }
+                }
+            });
+
+            activeCharts['c10'] = new Chart(document.getElementById('chart-canvas-10'), {
+                type: 'line',
+                data: {
+                    labels: ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4'],
+                    datasets: [{
+                        label: 'Tasa de Retención (%)',
+                        data: [100, 85, 78, 72],
+                        borderColor: '#1e3932',
+                        backgroundColor: 'rgba(30, 57, 50, 0.1)',
+                        fill: true
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        function buildOperationalCharts(mult) {
+            document.getElementById('chart-title-5').innerHTML = '<span>Tiempos Promedio de Entrega de Pedido por Canal (Segundos)</span>';
+            document.getElementById('chart-title-6').textContent = 'Mermas y Pérdidas de Alimento por Categoría';
+            document.getElementById('chart-title-7').textContent = 'Nivel de Inventario de Granos de Café (Semanas Restantes)';
+            document.getElementById('chart-title-8').textContent = 'Factores de Retraso en Preparación (Segundos)';
+            document.getElementById('chart-title-9').textContent = 'Dispersión: Baristas de Turno vs Tiempo de Espera';
+            document.getElementById('chart-title-10').textContent = 'Cumplimiento de Estándar Operativo de Auditoría Interna de Tienda';
+
+            activeCharts['c5'] = new Chart(document.getElementById('chart-canvas-5'), {
+                type: 'bar',
+                data: {
+                    labels: ['Drive-Thru', 'Mostrador', 'App Pickup', 'Delivery'],
+                    datasets: [{
+                        label: 'Tiempo Promedio (Sg)',
+                        data: [38 * mult, 52 * mult, 25 * mult, 70 * mult],
+                        backgroundColor: ['#006241', '#cba258', '#d4e9e2', '#1e3932']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            activeCharts['c6'] = new Chart(document.getElementById('chart-canvas-6'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Panadería', 'Sándwiches', 'Frutas', 'Bebidas Elaboradas'],
+                    datasets: [{
+                        data: [45 * mult, 30 * mult, 15 * mult, 10 * mult],
+                        backgroundColor: ['#9ca3af', '#cba258', '#cbd5e1', '#006241']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            activeCharts['c7'] = new Chart(document.getElementById('chart-canvas-7'), {
+                type: 'bar',
+                indexAxis: 'y',
+                data: {
+                    labels: ['Pike Place Roast', 'Espresso Roast', 'Blonde Roast', 'Decaf Roast'],
+                    datasets: [{
+                        label: 'Semanas de Cobertura',
+                        data: [3.5 * mult, 2.1 * mult, 4.2 * mult, 1.8 * mult],
+                        backgroundColor: '#006241'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            activeCharts['c8'] = new Chart(document.getElementById('chart-canvas-8'), {
+                type: 'radar',
+                data: {
+                    labels: ['Calibrado Espresso', 'Espumado de Leche', 'Embote de Jarabes', 'Falta de Baristas', 'Pedidos Masivos'],
+                    datasets: [{
+                        label: 'Impacto de Retraso',
+                        data: [40, 60, 20, 85, 90],
+                        borderColor: '#006241',
+                        backgroundColor: 'rgba(0, 98, 65, 0.1)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            activeCharts['c9'] = new Chart(document.getElementById('chart-canvas-9'), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Historial de Turnos',
+                        data: [
+                            { x: 2, y: 75 },
+                            { x: 3, y: 55 },
+                            { x: 4, y: 40 },
+                            { x: 5, y: 32 }
+                        ],
+                        backgroundColor: '#006241',
+                        pointRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Baristas Disponibles' } },
+                        y: { title: { display: true, text: 'Tiempo Espera (Sg)' } }
+                    }
+                }
+            });
+
+            activeCharts['c10'] = new Chart(document.getElementById('chart-canvas-10'), {
+                type: 'line',
+                data: {
+                    labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Score Operativo (%)',
+                        data: [82, 85, 84, 89, 91, 93],
+                        borderColor: '#006241',
+                        backgroundColor: 'rgba(0, 98, 65, 0.05)',
+                        fill: true
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        function buildLoyaltyCharts(mult) {
+            document.getElementById('chart-title-5').innerHTML = '<span>Adquisición Acumulada de Miembros Starbucks Rewards</span>';
+            document.getElementById('chart-title-6').textContent = 'Canales de Pago Usados en App';
+            document.getElementById('chart-title-7').textContent = 'Canjes de Estrellas por Tipo de Recompensa';
+            document.getElementById('chart-title-8').textContent = 'Frecuencia de Compra Semanal de Miembros';
+            document.getElementById('chart-title-9').textContent = 'Dispersión: Estrellas Acumuladas vs Descuentos Aplicados';
+            document.getElementById('chart-title-10').textContent = 'Retención y Fidelidad del Usuario Activo de la Aplicación Móvil';
+
+            activeCharts['c5'] = new Chart(document.getElementById('chart-canvas-5'), {
+                type: 'line',
+                data: {
+                    labels: ['Q1 25', 'Q2 25', 'Q3 25', 'Q4 25', 'Q1 26'],
+                    datasets: [{
+                        label: 'Miembros de Rewards (M)',
+                        data: [28.5 * mult, 30.1 * mult, 31.2 * mult, 32.8 * mult, 34.5 * mult],
+                        borderColor: '#006241',
+                        fill: true,
+                        backgroundColor: 'rgba(0, 98, 65, 0.05)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            activeCharts['c6'] = new Chart(document.getElementById('chart-canvas-6'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Tarjeta Starbucks Precargada', 'Crédito/Débito', 'Apple Pay / Google Pay', 'Efectivo en Caja'],
+                    datasets: [{
+                        data: [55 * mult, 25 * mult, 15 * mult, 5 * mult],
+                        backgroundColor: ['#006241', '#cba258', '#1e3932', '#9ca3af']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            activeCharts['c7'] = new Chart(document.getElementById('chart-canvas-7'), {
+                type: 'bar',
+                indexAxis: 'y',
+                data: {
+                    labels: ['Personalizar Bebida (25★)', 'Café/Panadería (100★)', 'Bebida Elaborada (200★)', 'Comida/Sandwich (300★)', 'Tazas/Mercancía (400★)'],
+                    datasets: [{
+                        label: 'Volumen de Canjes',
+                        data: [150 * mult, 320 * mult, 450 * mult, 210 * mult, 80 * mult],
+                        backgroundColor: '#006241'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            activeCharts['c8'] = new Chart(document.getElementById('chart-canvas-8'), {
+                type: 'radar',
+                data: {
+                    labels: ['Lunes (Desayuno)', 'Miércoles (Coffee Break)', 'Viernes (After Office)', 'Sábado (Social)', 'Domingo (Relajado)'],
+                    datasets: [{
+                        label: 'Frecuencia de Uso',
+                        data: [95, 78, 85, 60, 50],
+                        borderColor: '#cba258',
+                        backgroundColor: 'rgba(203, 162, 88, 0.1)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            activeCharts['c9'] = new Chart(document.getElementById('chart-canvas-9'), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Clases de Miembros',
+                        data: [
+                            { x: 100, y: 1 },
+                            { x: 400, y: 3 },
+                            { x: 1200, y: 10 },
+                            { x: 2500, y: 22 }
+                        ],
+                        backgroundColor: '#006241',
+                        pointRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Estrellas Acumuladas' } },
+                        y: { title: { display: true, text: 'Descuentos Reclamados' } }
+                    }
+                }
+            });
+
+            activeCharts['c10'] = new Chart(document.getElementById('chart-canvas-10'), {
+                type: 'bar',
+                indexAxis: 'y',
+                data: {
+                    labels: ['Tasa de Recompra App vs Tradicional'],
+                    datasets: [
+                        { label: 'Miembros App (Fieles)', data: [82], backgroundColor: '#006241' },
+                        { label: 'Clientes Casuales', data: [18], backgroundColor: '#cbd5e1' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { x: { stacked: true }, y: { stacked: true } }
+                }
+            });
+        }
+
+        function buildESGCharts(mult) {
+            document.getElementById('chart-title-5').innerHTML = '<span>Reducción Anual de Emisiones de Carbono (Toneladas de CO2)</span>';
+            document.getElementById('chart-title-6').textContent = 'Orígenes Geográficos del Café Certificado C.A.F.E. Practices';
+            document.getElementById('chart-title-7').textContent = 'Porcentaje de Consumo de Energía Renovable por Región';
+            document.getElementById('chart-title-8').textContent = 'Cumplimiento de Metas ESG Globales';
+            document.getElementById('chart-title-9').textContent = 'Dispersión: Presupuesto en Comunidad vs Horas Voluntarias';
+            document.getElementById('chart-title-10').textContent = 'Índice de Equidad de Género y Diversidad en la Plantilla Operativa';
+
+            activeCharts['c5'] = new Chart(document.getElementById('chart-canvas-5'), {
+                type: 'line',
+                data: {
+                    labels: ['2022', '2023', '2024', '2025', '2026 (Proyectado)'],
+                    datasets: [{
+                        label: 'Reducción de CO2 (Ton)',
+                        data: [1500 * mult, 2800 * mult, 4100 * mult, 5800 * mult, 7200 * mult],
+                        borderColor: '#006241',
+                        backgroundColor: 'rgba(0, 98, 65, 0.05)',
+                        fill: true
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            activeCharts['c6'] = new Chart(document.getElementById('chart-canvas-6'), {
+                type: 'polarArea',
+                data: {
+                    labels: ['América Latina', 'África Oriental', 'Asia Pacífico'],
+                    datasets: [{
+                        data: [65 * mult, 20 * mult, 15 * mult],
+                        backgroundColor: ['#006241', '#cba258', '#d4e9e2']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            activeCharts['c7'] = new Chart(document.getElementById('chart-canvas-7'), {
+                type: 'bar',
+                data: {
+                    labels: ['Américas', 'EMEA', 'China/Asia Pacífico'],
+                    datasets: [{
+                        label: 'Energía Renovable (%)',
+                        data: [85 * mult, 92 * mult, 60 * mult],
+                        backgroundColor: '#006241'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            activeCharts['c8'] = new Chart(document.getElementById('chart-canvas-8'), {
+                type: 'radar',
+                data: {
+                    labels: ['Eliminación Popotes', 'Composta Orgánica', 'Empaques Biodegradables', 'Tiendas Verdes', 'Donación Alimentos'],
+                    datasets: [{
+                        label: 'Cumplimiento de Meta %',
+                        data: [98, 85, 75, 90, 95],
+                        borderColor: '#cba258',
+                        backgroundColor: 'rgba(203, 162, 88, 0.1)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            activeCharts['c9'] = new Chart(document.getElementById('chart-canvas-9'), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Tiendas Participantes',
+                        data: [
+                            { x: 500, y: 1500 },
+                            { x: 1200, y: 3500 },
+                            { x: 2500, y: 7200 }
+                        ],
+                        backgroundColor: '#006241',
+                        pointRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Inversión Social (USD)' } },
+                        y: { title: { display: true, text: 'Horas Voluntariado' } }
+                    }
+                }
+            });
+
+            activeCharts['c10'] = new Chart(document.getElementById('chart-canvas-10'), {
+                type: 'bar',
+                indexAxis: 'y',
+                data: {
+                    labels: ['Distribución de Roles Directivos por Género'],
+                    datasets: [
+                        { label: 'Femenino', data: [52], backgroundColor: '#006241' },
+                        { label: 'Masculino', data: [48], backgroundColor: '#cba258' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { x: { stacked: true }, y: { stacked: true } }
+                }
+            });
+        }
+
+        // Initialize rendering on load
+        window.onload = function() {
+            renderActiveDashboard();
+        }
+    </script>
+</body>
+</html>
